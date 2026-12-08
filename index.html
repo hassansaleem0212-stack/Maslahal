@@ -297,4 +297,19 @@ function detailView(slug){
 function setMeta(title, desc){
   document.title = title;
   document.querySelector('meta[name="description"]').content = desc;
-  document.
+  document.querySelector('meta[property="og:title"]').content = title;
+}
+function goSearch(q){ state.q=(q||"").trim(); state.cat="All"; $("#headInput").value=state.q; if(location.hash==="#/search") listView(); else location.hash="#/search"; }
+
+function route(){
+  const h = location.hash || "#/";
+  if(h.startsWith("#/problem/")) detailView(decodeURIComponent(h.slice(10)));
+  else if(h==="#/search") listView();
+  else homeView();
+}
+$("#headSearch").onsubmit = e => { e.preventDefault(); goSearch($("#headInput").value); };
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
