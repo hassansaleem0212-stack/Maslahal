@@ -278,7 +278,7 @@ function detailView(slug){
       <div class="text-5xl">▶️</div><div class="text-sm mt-1">Video / Tasveer Yahan Aayegi</div></div>
     ${ad()}
     <h2 class="text-lg font-bold mt-2">Step-by-Step Hal</h2>
-    <ol class="mt-2 space-y-3">${p.steps.map((s,i)=>`<li class="flex gap-3 bg-white border border-green-100 rounded-xl p-3"><span class="bg-green-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shrink-0">${i+1}</span><span class="text-sm leading-relaxed">${s}</span></li>`).join("")}</ol>
+    <ol class="mt-2 space-y-3">${p.steps.map((s,i)=>`<li class="flex gap-3 bg-white border border-green-100 rounded-xl p-3"><span class="bg-green-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shrink-0">${i+1}</span><span class="text-sm leading-relaxed">${s}</span></li>`).join("")}</ol> 
     <h2 class="text-lg font-bold mt-6">Zaroori Kagzat</h2>
     <ul class="mt-2 bg-white border border-green-100 rounded-xl p-4 space-y-2 text-sm">${p.documents.map(d=>`<li class="flex gap-2"><span class="text-green-600">✔</span><span>${d}</span></li>`).join("")}</ul>
     <div class="grid sm:grid-cols-2 gap-3 mt-4">
