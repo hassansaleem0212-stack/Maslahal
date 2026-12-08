@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaslaHal.pk - Sab Maslon Ka Hal | CNIC, Passport, B-Form, Students</title>
+<meta name="description" content="MaslaHal.pk par CNIC, passport, B-Form, bijli bill aur students ke masle ka asaan Roman Urdu hal step-by-step parhein.">
+<meta property="og:title" content="MaslaHal.pk - Sab Maslon Ka Hal">
+<meta property="og:description" content="Koi bhi masla ho, hal yahan milega. Asaan Roman Urdu mein.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16a34a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f6fbf7;color:#14301f}
+  .chip{white-space:nowrap}
+  .chip.on{background:#16a34a;color:#fff;border-color:#16a34a}
+  .ad{min-height:90px;border:2px dashed #86efac;background:#f0fdf4;color:#4b7a5a}
+  :focus-visible{outline:3px solid #16a34a;outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body class="antialiased">
+
+<script>
+const CONFIG = {
+  whatsapp: "923000000000",
+  siteName: "MaslaHal.pk"
+};
+
+const CATEGORIES = ["Students","NADRA","Passport","Bill","Jobs"];
+const PROBLEMS = [
+ {
+  id:1, slug:"9th-class-math-sawal-hal", category:"Students", icon:"📚",
+  title:"9th Class Math Ka Sawal Kaise Hal Karen?",
+  summary:"Kisi bhi math sawal ko chhote hisson mein tod kar hal karne ka asaan tarika.",
+  keywords:"math maths 9th class sawal question algebra board paper",
+  steps:["Sawal ko do baar dhyan se parhein aur likhein ke kya diya hua hai aur kya nikalna hai.",
+         "Sawal se milta julta formula ya misal apni kitab ke chapter mein dhundhein.",
+         "Diye hue number formula mein rakh kar hal ko line by line likhein, koi step na chhorein.",
+         "Jawab ko wapas sawal mein rakh kar check karein. Na samajh aaye to WhatsApp par sawal ki tasveer bhejein."],
+  documents:["Math ki kitab (Punjab/Sindh/KPK board jo aap parhte hain)","Copy aur pencil","Formula list (chapter ke aakhir mein hoti hai)"],
+  fees:"Bilkul muft. Is hal ke liye koi fees nahi.",
+  time:"Aik sawal par 5 se 15 minute, practice ke saath tezi aati hai.",
+  related:["fiverr-account-banayen","cnic-gum-naya-banwayen"]
+ },
+ {
+  id:2, slug:"cnic-gum-naya-banwayen", category:"NADRA", icon:"🪪",
+  title:"CNIC Gum Ho Gaya To Naya Kaise Banwayen?",
+  summary:"Shanakhti card gum hone par reprint ka tarika, step by step.",
+  keywords:"cnic gum ho gaya lost shanakhti card nadra reprint duplicate",
+  steps:["Pehle ghabrayen nahi. Agar mil sake to apna CNIC number kisi purani copy, B-Form ya ghar walon ke record se dhundh lein.",
+         "Zaroorat ho to apne ilaqe ke thane mein gumshuda ki report likhwa lein.",
+         "Nazdeeki NADRA center ya e-Sahulat par jayen, ya NADRA ki official online service (Pak Identity) istemal karein.",
+         "Biometric (angothe ka nishan aur tasveer) karwayen aur fees jama karwa kar rasid sambhal lein.",
+         "Rasid par likhi tareekh par card wasool karein ya delivery ka intezar karein."],
+  documents:["Apna CNIC number ya kisi qareebi rishtedar ka CNIC","Gumshuda ki report (agar mangi jaye)","Purana record jaise B-Form ya school certificate","Mobile number jo aap ke naam par ho"],
+  fees:"Fees card ki qisam (normal, urgent, executive) ke hisab se alag hoti hain aur badalti rehti hain. Sahi rate NADRA ki official website ya center par confirm karein.",
+  time:"Normal aur urgent ka waqt alag hota hai. Rasid par likhi tareekh dekhein.",
+  related:["b-form-kaise-banwayen","passport-banwane-ka-tarika"]
+ },
+ {
+  id:3, slug:"passport-banwane-ka-tarika", category:"Passport", icon:"🛂",
+  title:"Passport Banwane Ka Tarika Aur Fees 2026",
+  summary:"Naya passport apply karne ke asaan steps aur zaroori maloomat.",
+  keywords:"passport banwana fees 2026 apply online dgip pakistan",
+  steps:["Passport ki official website par jayen aur apni category chunein (normal, urgent, pages aur muddat).",
+         "Online form bharein. Naam, CNIC aur pata bilkul CNIC ke mutabiq likhein.",
+         "Chunee hui category ki fees bank ya online zariye se jama karwayen aur challan sambhal lein.",
+         "Apni appointment wale din passport office jayen, biometric aur tasveer karwayen.",
+         "Passport tayyar hone par rasid ki tareekh par wasool karein ya delivery ka intezar karein."],
+  documents:["Asal CNIC","CNIC ki photocopy","Fees ki rasid ya challan","Bachon ke liye B-Form aur walidain ka CNIC"],
+  fees:"Fees pages (36, 72, 100), muddat (5 ya 10 saal) aur normal ya urgent ke hisab se badalti hain. 2026 ka taaza rate passport ki official website par zaroor check karein.",
+  time:"Normal aur urgent ka waqt alag hai. Apply karte waqt screen par tareekh dikhai jati hai.",
+  related:["cnic-gum-naya-banwayen","b-form-kaise-banwayen"]
+ },
+ {
+  id:4, slug:"b-form-kaise-banwayen", category:"NADRA", icon:"👶",
+  title:"B-Form Kaise Banwayen Bachon Ka?",
+  summary:"Bachon ka B-Form (CRC) banwane ka poora tarika.",
+  keywords:"b form bform crc bachon ka child registration nadra",
+  steps:["Bache ka birth certificate union council se hasil karein (agar nahi hai to pehle wo banwayen).",
+         "Maa baap ka asal CNIC aur nikah nama tayyar rakhein.",
+         "Nazdeeki NADRA center jayen aur B-Form (child registration) ka form bharwayen.",
+         "Maa ya baap biometric karwayen, bache ki tasveer li jati hai.",
+         "Rasid sambhal kar rakhein aur di gayi tareekh par B-Form wasool karein."],
+  documents:["Bache ka birth certificate","Walidain ka asal CNIC","Nikah nama","Bache ki school ki maloomat (agar ho)"],
+  fees:"Fees NADRA ke rules ke mutabiq hoti hain aur badalti rehti hain. Center par ya NADRA ki website se confirm karein.",
+  time:"Aam tor par chand din se kuch haftay. Rasid par tareekh likhi hoti hai.",
+  related:["cnic-gum-naya-banwayen","passport-banwane-ka-tarika"]
+ },
+ {
+  id:5, slug:"bijli-bill-zyada-aa-gaya", category:"Bill", icon:"💡",
+  title:"Bijli Ka Bill Zyada Aa Gaya To Kya Karen?",
+  summary:"Zyada bill ki wajah dhundhne aur shikayat darj karwane ka tarika.",
+  keywords:"bijli ka bill zyada electricity bill complaint wapda disco meter units",
+  steps:["Bill par likhi meter reading apne meter se milayein, aur pichle mahine ke units se muqabla karein.",
+         "Apne bijli ki company ki website ya app par apna bill dekhein, aksar wahan taaza maloomat hoti hain.",
+         "Meter ya reading galat lage to bijli company ke helpline par shikayat likhwa kar complaint number lein.",
+         "Apne ilaqe ke SDO ya subdivision office mein darkhwast dein aur meter check karne ki guzarish karein.",
+         "Masla hal na ho to bijli ke regulator ke shikayati nizam par rabta karein. Tab tak complaint number sambhal kar rakhein."],
+  documents:["Bill ki copy","Pichle 2 se 3 mahine ke bill","Meter ki tasveer jis par reading nazar aaye","Apna CNIC"],
+  fees:"Shikayat darj karwana aam tor par muft hota hai. Bill ki raqam ka faisla hone tak company ke qawaid dekhein.",
+  time:"Shikayat ka jawab aksar kuch din se kuch haftay mein milta hai.",
+  related:["cnic-gum-naya-banwayen","fiverr-account-banayen"]
+ },
+ {
+  id:6, slug:"fiverr-account-banayen", category:"Jobs", icon:"💻",
+  title:"Fiverr Par Account Kaise Banayen?",
+  summary:"Fiverr par muft account bana kar apni pehli gig lagane ka tarika.",
+  keywords:"fiverr account freelancing online kaam earning gig seller",
+  steps:["Fiverr ki website ya app khol kar apni email se sign up karein aur email verify karein.",
+         "Seller profile banayen: saaf tasveer, apna hunar aur chhota sa taaruf likhein.",
+         "Aik hunar chunein jo aap waqai kar sakte hon (jaise typing, designing, video editing) aur pehli gig banayen.",
+         "Gig ka title saaf rakhein, qeemat kam se shuru karein aur kaam ke namoone lagayein.",
+         "Payment nikalwane ke tareeqay (jaise Payoneer ya bank) Fiverr ke Pakistan ke liye taaza options mein dekhein."],
+  documents:["Email address","Mobile number","Apni tasveer","CNIC (payment nikalwane ke liye)"],
+  fees:"Account banana muft hai. Fiverr har order par commission leta hai, taaza rate unki website par dekhein.",
+  time:"Account 10 minute mein ban jata hai. Pehla order milne mein kuch din se hafton lag sakte hain.",
+  related:["9th-class-math-sawal-hal","bijli-bill-zyada-aa-gaya"]
+ }
+];
+</script>
+
+<header class="sticky top-0 z-40 bg-white border-b border-green-100 shadow-sm">
+  <div class="max-w-5xl mx-auto px-3 py-2 flex items-center gap-3">
+    <a href="#/" class="text-xl font-bold text-green-700 shrink-0" aria-label="MaslaHal.pk Home">Masla<span class="text-green-500">Hal</span>.pk</a>
+    <form id="headSearch" class="flex-1 flex" role="search">
+      <input id="headInput" type="search" placeholder="Masla search karein..." aria-label="Masla search"
+        class="w-full min-w-0 border border-green-200 rounded-l-full px-4 py-2 text-sm bg-green-50 focus:bg-white">
+      <button class="bg-green-600 text-white px-4 rounded-r-full text-sm font-medium" aria-label="Search">Dhundhein</button>
+    </form>
+  </div>
+</header>
+
+<main id="app" class="max-w-5xl mx-auto px-3 pb-24"></main>
+
+<footer class="bg-green-800 text-green-50 mt-10">
+  <div class="max-w-5xl mx-auto px-4 py-8 text-sm">
+    <p class="text-lg font-semibold">MaslaHal.pk - Sab Maslon Ka Hal</p>
+    <p class="mt-2 text-green-100">Fees aur rules badalte rehte hain, official website se confirm karein. Ye website sarkari idara nahi hai.</p>
+    <a id="footWa" target="_blank" rel="noopener" class="inline-block mt-4 bg-white text-green-800 font-semibold px-5 py-3 rounded-full">WhatsApp Par Poochein</a>
+    <p class="mt-6 text-xs text-green-200">&copy; 2026 MaslaHal.pk</p>
+  </div>
+</footer>
+
+<a id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp par rabta karein"
+   class="fixed bottom-4 right-4 z-50 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg px-4 py-3 font-semibold flex items-center gap-2">
+  <span aria-hidden="true">💬</span> WhatsApp
+</a>
+
+<script>
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const state = { q:"", cat:"All" };
+
+function waLink(text){ return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text||"Assalam o Alaikum, mujhe aik masle mein madad chahiye."); }
+$("#floatWa").href = waLink(); $("#footWa").href = waLink();
+
+function ad(label){ return `<div class="ad rounded-xl flex items-center justify-center text-sm my-5" role="complementary" aria-label="Ishtihar">Ad Yahan Aayega</div>`; }
+
+function matchScore(p, q){
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if(!words.length) return 1;
+  const hay = (p.title+" "+p.summary+" "+p.keywords+" "+p.category).toLowerCase();
+  return words.reduce((n,w)=> n + (hay.includes(w)?1:0), 0);
+}
+function search(q, cat){
+  return PROBLEMS.filter(p => (cat==="All"||p.category===cat) && matchScore(p,q)>0)
+    .sort((a,b)=>matchScore(b,q)-matchScore(a,q));
+}
+
+function card(p){
+  return `<a href="#/problem/${p.slug}" class="block bg-white rounded-2xl border border-green-100 p-4 shadow-sm hover:shadow-md active:scale-[.99] transition">
+    <div class="flex items-start gap-3">
+      <div class="text-3xl bg-green-50 rounded-xl w-12 h-12 flex items-center justify-center shrink-0">${p.icon}</div>
+      <div><span class="text-xs bg-green-100 text-green-800 rounded-full px-2 py-0.5">${p.category}</span>
+      <h3 class="font-semibold mt-1 leading-snug">${p.title}</h3>
+      <p class="text-sm text-gray-600 mt-1">${p.summary}</p></div>
+    </div></a>`;
+}
+
+function chips(){
+  return `<div class="flex gap-2 overflow-x-auto py-2" role="group" aria-label="Category filter">` +
+    ["All",...CATEGORIES].map(c=>`<button data-cat="${c}" class="chip border border-green-300 rounded-full px-4 py-1.5 text-sm bg-white ${state.cat===c?'on':''}">${c==="All"?"Sab":c}</button>`).join("")+`</div>`;
+}
+
+async function askAI(text){
+  const best = search(text,"All")[0];
+  if(best) return {title:best.title, steps:best.steps.slice(0,3), slug:best.slug};
+  return {title:"Aap ke masle ke liye 3 asaan step", slug:null, steps:[
+    "Masle ko aik line mein likhein: kya hua, kab hua, aur aap kya chahte hain.",
+    "Sambandhit idare ki official website ya helpline par maloomat check karein.",
+    "Phir bhi hal na mile to WhatsApp par apna masla bhej dein, hum rehnumai karenge."]};
+}
+
+function homeView(){
+  const trending = PROBLEMS.slice(0,6);
+  app.innerHTML = `
+  <section class="mt-4 bg-gradient-to-b from-green-100 to-white rounded-3xl p-5 text-center border border-green-100">
+    <h1 class="text-2xl sm:text-4xl font-bold text-green-800 leading-tight">Koi Bhi Masla Ho,<br>Hal Yahan Milega</h1>
+    <p class="text-gray-600 mt-2 text-sm">Asaan Roman Urdu mein step-by-step hal</p>
+    <form id="heroSearch" class="mt-4 flex max-w-xl mx-auto shadow-sm" role="search">
+      <input id="heroInput" type="search" aria-label="Apna masla likhein" placeholder="Apna masla likhein... jaise CNIC gum ho gaya" class="w-full min-w-0 border border-green-300 rounded-l-full px-4 py-3 text-sm">
+      <button class="bg-green-600 text-white px-5 rounded-r-full font-medium">Dhundhein</button>
+    </form>
+  </section>
+
+  ${ad()}
+
+  <h2 class="text-lg font-bold mt-4">Categories</h2>
+  <div class="grid grid-cols-2 gap-3 mt-2">
+    <button data-go="Students" class="bg-white border border-green-100 rounded-2xl p-4 text-left shadow-sm">
+      <div class="text-4xl">📖</div><div class="font-semibold mt-2">Students Ke Masle</div><div class="text-xs text-gray-500">Parhai, sawal, assignments</div></button>
+    <button data-go="NADRA" class="bg-white border border-green-100 rounded-2xl p-4 text-left shadow-sm">
+      <div class="text-4xl">🪪</div><div class="font-semibold mt-2">NADRA / Sarkari Kaam</div><div class="text-xs text-gray-500">CNIC, B-Form, passport</div></button>
+  </div>
+
+  <h2 class="text-lg font-bold mt-6">Trending Masle</h2>
+  <div class="grid sm:grid-cols-2 gap-3 mt-2">${trending.map(card).join("")}</div>
+
+  ${ad()}
+
+  <section class="mt-4 bg-white border border-green-200 rounded-2xl p-4" aria-labelledby="aiH">
+    <h2 id="aiH" class="text-lg font-bold">🤖 AI Se Pucho</h2>
+    <p class="text-sm text-gray-600">Apna masla likhein, 3 step mein hal milega.</p>
+    <textarea id="aiText" rows="3" class="w-full border border-green-200 rounded-xl p-3 mt-2 text-sm" aria-label="Apna masla" placeholder="Masalan: mera passport expire ho gaya hai"></textarea>
+    <button id="aiBtn" class="mt-2 w-full bg-green-600 text-white rounded-xl py-3 font-semibold">Hal Batayein</button>
+    <div id="aiOut" class="mt-3" aria-live="polite"></div>
+  </section>
+
+  <section class="mt-6">
+    <h2 class="text-lg font-bold">Ye Kaam Kaise Karta Hai</h2>
+    <ol class="grid sm:grid-cols-3 gap-3 mt-2">
+      ${["Masla Search Karo","Hal Parho","Na Samajh Aaye To WhatsApp Karo"].map((t,i)=>`
+      <li class="bg-white border border-green-100 rounded-2xl p-4 flex gap-3 items-center">
+        <span class="bg-green-600 text-white w-9 h-9 rounded-full flex items-center justify-center font-bold shrink-0">${i+1}</span>
+        <span class="font-medium">${t}</span></li>`).join("")}
+    </ol>
+  </section>`;
+  setMeta("MaslaHal.pk - Sab Maslon Ka Hal | CNIC, Passport, B-Form, Students","CNIC, passport, B-Form, bijli bill aur students ke masle ka asaan Roman Urdu hal.");
+
+  $("#heroSearch").onsubmit = e => { e.preventDefault(); goSearch($("#heroInput").value); };
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ state.q=""; state.cat=b.dataset.go; location.hash="#/search"; });
+  $("#aiBtn").onclick = async () => {
+    const t = $("#aiText").value.trim(); const out = $("#aiOut");
+    if(!t){ out.textContent="Pehle apna masla likhein."; return; }
+    out.textContent="Soch raha hoon...";
+    const r = await askAI(t);
+    out.innerHTML = `<div class="bg-green-50 rounded-xl p-3"><p class="font-semibold">${r.title}</p><ol class="list-decimal ml-5 mt-2 space-y-1 text-sm">${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol>${r.slug?`<a class="inline-block mt-2 text-green-700 font-semibold text-sm underline" href="#/problem/${r.slug}">Poora hal parhein</a>`:""}</div>`;
+  };
+}
+
+function listView(){
+  const res = search(state.q, state.cat);
+  app.innerHTML = `
+  <h1 class="text-xl font-bold mt-4">${state.q?`"<span id="qShow"></span>" ke natayej`:"Sab Masle"}</h1>
+  ${chips()}
+  ${ad()}
+  <div class="grid sm:grid-cols-2 gap-3">${res.length?res.map(card).join(""):
+    `<div class="col-span-full bg-white rounded-2xl p-6 text-center border border-green-100"><p class="font-semibold">Is naam se koi masla nahi mila.</p><p class="text-sm text-gray-600 mt-1">Doosra lafz try karein ya WhatsApp par apna masla bhejein.</p><a class="inline-block mt-3 bg-green-600 text-white px-4 py-2 rounded-full" target="_blank" rel="noopener" href="${waLink("Mujhe ye masla nahi mila: "+state.q)}">WhatsApp Karein</a></div>`}</div>`;
+  if(state.q) $("#qShow").textContent = state.q;
+  app.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{ state.cat=b.dataset.cat; listView(); });
+  setMeta("Masle Search - MaslaHal.pk","MaslaHal.pk par apna masla dhundhein aur Roman Urdu mein hal parhein.");
+}
+
+function detailView(slug){
+  const p = PROBLEMS.find(x=>x.slug===slug);
+  if(!p){ app.innerHTML=`<p class="mt-6">Ye masla nahi mila. <a class="text-green-700 underline" href="#/">Home par jayen</a></p>`; return; }
+  const rel = (p.related||[]).map(s=>PROBLEMS.find(x=>x.slug===s)).filter(Boolean);
+  app.innerHTML = `
+  <a href="#/" class="inline-block mt-4 text-green-700 text-sm font-medium">&larr; Wapas</a>
+  <article>
+    <span class="text-xs bg-green-100 text-green-800 rounded-full px-2 py-0.5">${p.category}</span>
+    <h1 class="text-2xl font-bold mt-2 leading-snug">${p.title}</h1>
+    <div class="mt-3 rounded-2xl bg-green-100 border border-green-200 aspect-video flex flex-col items-center justify-center text-green-800" role="img" aria-label="Video yahan aayegi">
+      <div class="text-5xl">▶️</div><div class="text-sm mt-1">Video / Tasveer Yahan Aayegi</div></div>
+    ${ad()}
+    <h2 class="text-lg font-bold mt-2">Step-by-Step Hal</h2>
+    <ol class="mt-2 space-y-3">${p.steps.map((s,i)=>`<li class="flex gap-3 bg-white border border-green-100 rounded-xl p-3"><span class="bg-green-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shrink-0">${i+1}</span><span class="text-sm leading-relaxed">${s}</span></li>`).join("")}</ol>
+    <h2 class="text-lg font-bold mt-6">Zaroori Kagzat</h2>
+    <ul class="mt-2 bg-white border border-green-100 rounded-xl p-4 space-y-2 text-sm">${p.documents.map(d=>`<li class="flex gap-2"><span class="text-green-600">✔</span><span>${d}</span></li>`).join("")}</ul>
+    <div class="grid sm:grid-cols-2 gap-3 mt-4">
+      <div class="bg-green-50 border border-green-200 rounded-xl p-4"><h3 class="font-semibold">💰 Fees Kitni Lagegi</h3><p class="text-sm mt-1">${p.fees}</p></div>
+      <div class="bg-green-50 border border-green-200 rounded-xl p-4"><h3 class="font-semibold">⏱️ Kitna Time Lagega</h3><p class="text-sm mt-1">${p.time}</p></div>
+    </div>
+    <a target="_blank" rel="noopener" href="${waLink("Mujhe is masle mein madad chahiye: "+p.title)}" class="block text-center mt-5 bg-green-600 text-white rounded-xl py-3 font-semibold">Na Samajh Aaye To WhatsApp Karein</a>
+  </article>
+  ${ad()}
+  <h2 class="text-lg font-bold mt-4">Milte Julte Masle</h2>
+  <div class="grid sm:grid-cols-2 gap-3 mt-2">${rel.map(card).join("")}</div>`;
+  setMeta(p.title+" | MaslaHal.pk", p.summary);
+  window.scrollTo(0,0);
+}
+
+function setMeta(title, desc){
+  document.title = title;
+  document.querySelector('meta[name="description"]').content = desc;
+  document.
